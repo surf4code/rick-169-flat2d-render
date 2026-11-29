@@ -75,18 +75,40 @@ export const MikoTag: React.FC<{ x: number; y: number; text: string; color: stri
   );
 };
 
-/** Location/time plate in Miko's exact "DAY TWO" format: top-left, one line, e.g. "ROME, 31 AD". */
+/** Location/time plate in Miko's exact "DAY TWO" format: top-left, 20px clear of letterbox. */
 export const MikoPlate: React.FC<{ text: string; sub?: string; frame: number; appearFrame: number; fps: number; fadeOutAt?: number }> = ({ text, sub, frame, appearFrame, fps, fadeOutAt }) => {
   if (frame < appearFrame) return null;
-  const a = spring({ frame: frame - appearFrame, fps, config: { damping: 30, stiffness: 60 } });
-  const out = fadeOutAt === undefined ? 1 : 1 - Math.min(1, Math.max(0, (frame - fadeOutAt) / (fps * 0.33)));
+  const a = spring({ frame: frame - appearFrame, fps, config: { damping: 30, stiffness: 90 } });
+  const out = fadeOutAt === undefined ? 1 : 1 - Math.min(1, Math.max(0, (frame - fadeOutAt) / (fps * 0.18)));
+  if (a * out <= 0.01) return null;
   const short = !!sub && sub.length <= 10;
   return (
-    <div style={{ position: "absolute", top: 70, left: 86, opacity: a * out, transform: `translateY(${(1 - a) * -14}px)` }}>
-      <MikoBox size={50} pad={[12, 36]} track={5}>
+    <div style={{ position: "absolute", top: 90, left: 74, opacity: a * out, transform: `translateY(${(1 - a) * -10}px)` }}>
+      <MikoBox size={34} pad={[8, 24]} track={4} style={{ borderWidth: 2, padding: 3 }}>
         {short ? `${text}, ${sub}` : text}
-        {!short && sub && <div style={{ fontSize: 20, letterSpacing: 3, fontWeight: 700, marginTop: 6, opacity: 0.9 }}>{sub}</div>}
+        {!short && sub && <div style={{ fontSize: 16, letterSpacing: 2.5, fontWeight: 700, marginTop: 4, opacity: 0.9 }}>{sub}</div>}
       </MikoBox>
     </div>
   );
 };
+
+/** Miko-style red stencil stamp ("PROPERTY", "9,317"). */
+export const MikoStamp: React.FC<{ text: string; frame: number; appearFrame: number; fps: number; x?: number; y?: number }> = ({ text, frame, appearFrame, fps, x = 960, y = 290 }) => {
+  if (frame < appearFrame) return null;
+  const a = Math.min(1, Math.max(0, (frame - appearFrame) / (fps * 0.16)));
+  const pop = a < 1 ? 1.4 - 0.4 * a : 1;
+  return (
+    <svg width={520} height={150} viewBox="-260 -75 520 150" style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(-7deg) scale(${pop})`, opacity: a, overflow: "visible", pointerEvents: "none" }}>
+      <rect x={-236} y={-58} width={472} height={116} rx={16} fill="rgba(216,53,58,0.10)" stroke="#D8353A" strokeWidth={8} strokeDasharray="175 18 175 18" />
+      <rect x={-224} y={-46} width={448} height={92} rx={10} fill="none" stroke="#D8353A" strokeWidth={3} strokeOpacity={0.7} />
+      <text x={0} y={24} textAnchor="middle" fontFamily="'Arial Black', Impact, sans-serif" fontWeight={900} fontSize={72} fill="#D8353A" letterSpacing={5}>{text}</text>
+    </svg>
+  );
+};
+
+/** Small "ansh" watermark in the bottom-right corner (35-42% white). */
+export const Watermark: React.FC = () => (
+  <div style={{ position: "absolute", right: 40, bottom: 88, color: "rgba(255,255,255,0.38)", fontFamily: "Poppins, Inter, Arial, sans-serif", fontWeight: 700, fontSize: 24, letterSpacing: 2.5, textShadow: "0 2px 6px rgba(0,0,0,0.45)", pointerEvents: "none" }}>
+    ansh
+  </div>
+);

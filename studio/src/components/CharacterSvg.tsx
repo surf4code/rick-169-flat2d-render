@@ -81,7 +81,7 @@ const CLOSED_MOUTH: Record<string, string> = {
   sad_slump: "M -12 22 Q 0 9 12 22",
   angry_glare: "M -12 20 Q 0 12 12 20",
   thinking_chin: "M -7 17 Q 3 14 11 18",
-  shrug_question: "M -11 18 Q -3 12 4 17 Q 9 21 12 15",
+  shrug_question: "M -8 17 L 8 15",
   celebrate_arms_up: "M -15 10 Q 0 32 15 10",
 };
 const GOLD = "#E7B833";
@@ -295,8 +295,8 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
     const tgt = side === 1 ? gPose.R : gPose.L;
     const pole = side === 1 ? gPose.poleR : gPose.poleL;
     const S: [number, number] = [side * 40, -43 - gPose.shrug];
-    const tip: [number, number] = [S[0] + side * tgt[0] * 1.55, S[1] + tgt[1] * 1.55];
-    const sol = solve2D(S, tip, 48, 44, [side * pole[0], pole[1]]); // fixed arm: upper 48 + fore 44; elbow solved from the hand target
+    const tip: [number, number] = [S[0] + side * tgt[0], S[1] + tgt[1]];
+    const sol = solve2D(S, tip, 48, 44, [side * pole[0], pole[1]]); // fixed arm: upper 48 + fore 44; natural curved elbow bend
     return { S, E: sol.E, W: sol.W };
   };
   const armFillC = outfit === "cuirass" ? "#D6A64E" : shirt;
@@ -319,8 +319,8 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
   };
   const renderLimb2D = (a: [number, number], m: [number, number], b: [number, number], w: number, fillU: string, fillF: string, handR = 0) => (
     <g>
-      <path d={ribbon(a, m, b, w - 1.5, w - 6.5)} fill={fillU} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-      <path d={ribbon(a, m, b, 5, 3)} fill="none" />
+      <path d={ribbon(a, m, b, w - 1.5, w - 5.5)} fill={fillU} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d={ribbon([a[0] - 2, a[1] - 2], [m[0] - 2, m[1] - 2], [b[0] - 2, b[1] - 2], 3.2, 1.8)} fill="#FFF6DD" opacity="0.34" />
       {handR > 0 && <circle cx={b[0]} cy={b[1]} r={handR} fill={skin} stroke={INK} strokeWidth="2.2" />}
     </g>
   );
@@ -418,7 +418,7 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
         </>)}
         {show("armB") && layer === "all" && M && (() => {
           const a = mikoArm(-1);
-          return renderLimb2D(a.S, a.E, a.W, 21, armFillC, armFillC, 10.5);
+          return renderLimb2D(a.S, a.E, a.W, 25, armFillC, armFillC, 12.5);
         })()}
         {show("torso") && (<>
         {M && (
@@ -451,7 +451,6 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
             <>
               <path d="M -16 -58 L 0 -34 L 16 -58 Z" fill="#F6E7CF" stroke={INK} strokeWidth={M ? 2.0 : 2.6} />
               <path d="M -44 -36 Q -6 -14 44 24 L 44 44 Q -6 10 -44 -12 Z" fill={accent} stroke={INK} strokeWidth={M ? 2.0 : 2.8} />
-              <path d="M -30 -20 L -22 -2 M -12 -8 L -4 8 M 6 4 L 14 20" stroke="#000" strokeOpacity="0.22" strokeWidth={M ? 1.8 : 2.6} />
               <rect x="-44" y="2" width="88" height="7" fill={GOLD} stroke={INK} strokeWidth={M ? 1.8 : 2.4} />
               <circle cx="-30" cy="-46" r="5" fill={GOLD} stroke={INK} strokeWidth={M ? 1.8 : 2.2} />
               <circle cx="30" cy="-46" r="5" fill={GOLD} stroke={INK} strokeWidth={M ? 1.8 : 2.2} />
@@ -498,7 +497,7 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
           {pattern === "meander" && [0, 1, 2, 3, 4, 5, 6].map((i) => (
             <path key={i} d={`M ${-42 + i * 13} 50 h 9 v -8 h -5 v 4`} fill="none" stroke={outfit === "stola" ? "#FFF3D4" : accent} strokeWidth={M ? 2.0 : 2.6} />
           ))}
-          {pattern === "stripes" && [-30, -14, 2, 18, 34].map((x, i) => <line key={i} x1={x} y1="-50" x2={x} y2="56" stroke="#FFF3D4" strokeOpacity="0.45" strokeWidth="4" />)}
+          {pattern === "stripes" && [-24, 0, 24].map((x, i) => <line key={i} x1={x} y1="-50" x2={x} y2="56" stroke="#FFF3D4" strokeOpacity="0.24" strokeWidth="2.5" />)}
           {pattern === "dots" && [[-24, -10], [0, 4], [24, -10], [-12, 28], [14, 30], [-30, 40], [30, 42]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.6" fill={accent} />)}
 
           {M ? (<>
@@ -540,7 +539,19 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
         </>)}
         {show("armF") && layer === "all" && M && (() => {
           const a = mikoArm(1);
-          return renderLimb2D(a.S, a.E, a.W, 21, armFillC, armFillC, 10.5);
+          const b = mikoArm(-1);
+          return (
+            <>
+              {emotion === "scrub" && (
+                <g>
+                  <line x1={b.W[0] - 8} y1={b.W[1] - 34} x2={a.W[0] + 22} y2={176} stroke="#7A4A34" strokeWidth={7} strokeLinecap="round" />
+                  <line x1={b.W[0] - 8} y1={b.W[1] - 34} x2={a.W[0] + 22} y2={176} stroke={INK} strokeWidth={2.2} strokeLinecap="round" strokeOpacity={0.35} />
+                  <path d={`M ${a.W[0] - 4} 174 Q ${a.W[0] + 22} 166 ${a.W[0] + 48} 176 Q ${a.W[0] + 44} 188 ${a.W[0] + 22} 188 Q 0 188 ${a.W[0] - 4} 174 Z`} fill="#E8DCC6" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+                </g>
+              )}
+              {renderLimb2D(a.S, a.E, a.W, 25, armFillC, armFillC, 12.5)}
+            </>
+          );
         })()}
         {show("head") && (<>
         {/* head */}
@@ -607,8 +618,17 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
           ) : (
             <>
               <g clipPath={hasHalfLid ? `url(#${clipLidId})` : undefined}>
-                <ellipse cx={-T.gap} cy={M ? -8 : -7} rx={T.eyeRx} ry={isBlinking ? 1.0 : 7.8 * T.eyeRy * pose.eyeScaleY} fill={INK} />
-                <ellipse cx={T.gap} cy={M ? -8 : -7} rx={T.eyeRx} ry={isBlinking ? 1.0 : 7.8 * T.eyeRy * pose.eyeScaleY} fill={INK} />
+                {isBlinking && M ? (
+                  <>
+                    <path d={`M ${-T.gap - 5.5} -8 Q ${-T.gap} -4 ${-T.gap + 5.5} -8`} fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+                    <path d={`M ${T.gap - 5.5} -8 Q ${T.gap} -4 ${T.gap + 5.5} -8`} fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+                  </>
+                ) : (
+                  <>
+                    <ellipse cx={-T.gap} cy={M ? -8 : -7} rx={T.eyeRx} ry={isBlinking ? 1.0 : 7.8 * T.eyeRy * pose.eyeScaleY} fill={INK} />
+                    <ellipse cx={T.gap} cy={M ? -8 : -7} rx={T.eyeRx} ry={isBlinking ? 1.0 : 7.8 * T.eyeRy * pose.eyeScaleY} fill={INK} />
+                  </>
+                )}
                 {!isBlinking && !M && <><circle cx={-T.gap + 1.7} cy={-9.6} r="1.7" fill="#FFFFFF" opacity="0.92" /><circle cx={T.gap + 1.7} cy={-9.6} r="1.7" fill="#FFFFFF" opacity="0.92" /></>}
                 {!isBlinking && M && <><circle cx={-T.gap + T.eyeRx * 0.35} cy={hasHalfLid ? yLid + 2.4 : -8 - 7.8 * T.eyeRy * pose.eyeScaleY * 0.40} r="1.8" fill="#FFFFFF" /><circle cx={T.gap + T.eyeRx * 0.35} cy={hasHalfLid ? yLid + 2.4 : -8 - 7.8 * T.eyeRy * pose.eyeScaleY * 0.40} r="1.8" fill="#FFFFFF" /></>}
               </g>
@@ -692,10 +712,10 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
           {pose.showBlush && (<><ellipse cx={M ? -26 : -34} cy={M ? 5 : 8} rx={M ? 7.5 : 9} ry={M ? 4.2 : 5} fill="#F27C8C" opacity="0.50" /><ellipse cx={M ? 26 : 34} cy={M ? 5 : 8} rx={M ? 7.5 : 9} ry={M ? 4.2 : 5} fill="#F27C8C" opacity="0.50" /></>)}
 
           {/* facial hair (over mouth) */}
-          <g transform={M ? "translate(0,-6) scale(0.78)" : undefined}>
+          <g transform={M ? "translate(0,-9) scale(0.75)" : undefined}>
           {facial === "mustache" && <path d="M -22 8 Q -12 0 0 7 Q 12 0 22 8 Q 12 14 0 10 Q -12 14 -22 8 Z" fill={hairC} stroke={INK} strokeWidth={M ? 1.8 : 2.6} strokeLinejoin="round" />}
           {facial === "goatee" && <path d="M -8 24 Q 0 46 8 24 Q 0 30 -8 24 Z" fill={hairC} stroke={INK} strokeWidth={M ? 1.8 : 2.6} strokeLinejoin="round" />}
-          {facial === "stubble" && [[-20, 18], [-12, 26], [0, 30], [12, 26], [20, 18], [-6, 22], [6, 22], [-26, 10], [26, 10]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={M ? 1.3 : 1.5} fill="#5A5560" />)}
+          {facial === "stubble" && [[-18, 20], [-10, 27], [0, 30], [10, 27], [18, 20]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={M ? 1.1 : 1.5} fill="#5A5560" opacity={M ? 0.45 : 1} />)}
           </g>
 
           </g>

@@ -3,18 +3,18 @@ import { characterMarkup, CharacterId } from "../components/CutoutCharacter";
 import { babyMarkup } from "../components/props/Baby";
 
 /** Pure 2D "Miko look" kit: flat fills + dark ink outlines + soft light. Everything is vector so it stays crisp. */
-export const INK = "#1E1424";
-export const SW = 5;
-export const O = { stroke: INK, strokeWidth: SW, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+export const INK = "#23192C";
+export const SW = 3.2;
+export const O = { stroke: INK, strokeWidth: SW, strokeOpacity: 0.72, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 export const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const smooth = (x: number) => { const k = clamp01(x); return k * k * k * (k * (k * 6 - 15) + 10); }; // smootherstep: zero velocity and acceleration at both ends
 
 export const PAL = {
-  wallLit: "#8E5F4E", wall: "#5E3F4B", wallDark: "#3F2B3A", dado: "#4C3040", trim: "#D9A441",
-  floor: "#4A3340", floorLit: "#8A6048", plank: "#2E1F2C",
-  terracotta: "#C0643E", clay: "#B9794A", ochre: "#D9A441", teal: "#2F8F8A", red: "#A8322B", cream: "#F1DFC0",
-  stone: "#8C7466", stoneDark: "#5E4C50", wood: "#7A4A34", woodDark: "#4F2E26", glow: "#FFC27A", cool: "#7C6AB8",
+  wallLit: "#7E5D53", wall: "#573E4B", wallDark: "#3C2B3B", dado: "#483241", trim: "#C89D52",
+  floor: "#463441", floorLit: "#7D5C4E", plank: "#2E212E",
+  terracotta: "#A8634B", clay: "#A47452", ochre: "#C89D52", teal: "#3B7E7C", red: "#8F3C37", cream: "#E5D6BC",
+  stone: "#847269", stoneDark: "#5A4B50", wood: "#6E4A39", woodDark: "#4A312A", glow: "#F5C284", cool: "#7365A6",
 };
 
 type G = { children?: React.ReactNode };
@@ -135,27 +135,27 @@ export const Column: React.FC<{ x: number; y: number; h: number; w?: number; c?:
 );
 
 export const Torch: React.FC<{ x: number; y: number; s?: number; t: number; glow?: number }> = ({ x, y, s = 1, t, glow = 1 }) => {
-  const f = 1 + 0.1 * Math.sin(t * 17) + 0.06 * Math.sin(t * 29 + 1);
-  const sw = Math.sin(t * 11) * 3;
+  const f = 1 + 0.035 * Math.sin(t * 5) + 0.02 * Math.sin(t * 8.5 + 1);
+  const sw = Math.sin(t * 4) * 1.5;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <circle cx={0} cy={-70} r={170 * f} fill="url(#torchGlow)" opacity={0.85 * glow} />
-      <path d="M -12 0 L 12 0 L 8 -46 L -8 -46 Z" fill={PAL.woodDark} {...O} strokeWidth={4} />
-      <path d="M -22 -46 L 22 -46 L 28 -66 L -28 -66 Z" fill={PAL.stoneDark} {...O} strokeWidth={4} />
-      <path d={`M 0 -112 C ${-28 + sw} -92 -24 -72 0 -66 C 24 -72 ${28 + sw} -92 0 -112 Z`} transform={`scale(1 ${f})`} fill="#FF9A3A" {...O} strokeWidth={4} />
+      <circle cx={0} cy={-70} r={170 * f} fill="url(#torchGlow)" opacity={0.8 * glow} />
+      <path d="M -12 0 L 12 0 L 8 -46 L -8 -46 Z" fill={PAL.woodDark} {...O} strokeWidth={3} />
+      <path d="M -22 -46 L 22 -46 L 28 -66 L -28 -66 Z" fill={PAL.stoneDark} {...O} strokeWidth={3} />
+      <path d={`M 0 -112 C ${-28 + sw} -92 -24 -72 0 -66 C 24 -72 ${28 + sw} -92 0 -112 Z`} transform={`scale(1 ${f})`} fill="#FF9A3A" />
       <path d={`M 0 -94 C -12 -84 -10 -74 0 -70 C 10 -74 12 -84 0 -94 Z`} fill="#FFE9A0" />
     </g>
   );
 };
 
 export const Lamp: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => {
-  const f = 1 + 0.08 * Math.sin(t * 15) + 0.05 * Math.sin(t * 27);
+  const f = 1 + 0.03 * Math.sin(t * 5) + 0.02 * Math.sin(t * 8);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <circle cx={0} cy={-30} r={120 * f} fill="url(#torchGlow)" opacity={0.7} />
-      <path d="M -26 0 L 26 0 C 30 -14 20 -22 8 -24 L -8 -24 C -20 -22 -30 -14 -26 0 Z" fill={PAL.ochre} {...O} strokeWidth={4} />
-      <path d="M 24 -10 C 44 -12 44 -28 28 -22" fill="none" {...O} strokeWidth={4} />
-      <path d={`M 0 -50 C -9 -38 -8 -30 0 -26 C 8 -30 9 -38 0 -50 Z`} transform={`scale(1 ${f})`} fill="#FFB347" {...O} strokeWidth={3} />
+      <circle cx={0} cy={-30} r={120 * f} fill="url(#torchGlow)" opacity={0.65} />
+      <path d="M -26 0 L 26 0 C 30 -14 20 -22 8 -24 L -8 -24 C -20 -22 -30 -14 -26 0 Z" fill={PAL.ochre} {...O} strokeWidth={3} />
+      <path d="M 24 -10 C 44 -12 44 -28 28 -22" fill="none" {...O} strokeWidth={3} />
+      <path d={`M 0 -50 C -9 -38 -8 -30 0 -26 C 8 -30 9 -38 0 -50 Z`} transform={`scale(1 ${f})`} fill="#FFB347" />
     </g>
   );
 };
@@ -203,16 +203,16 @@ export const Banner: React.FC<{ x: number; y: number; w: number; h: number; c?: 
 /** Perspective floor: planks/tiles converging on a vanishing point. */
 export const Floor: React.FC<{ horizon: number; vp: number; c1: string; c2: string; kind?: "plank" | "tile" }> = ({ horizon, vp, c1, c2, kind = "plank" }) => {
   const lines: React.ReactNode[] = [];
-  for (let i = -14; i <= 14; i++) {
-    const bx = vp + i * 340;
-    lines.push(<line key={"v" + i} x1={vp + (bx - vp) * 0.04} y1={horizon} x2={bx} y2={1380} stroke={INK} strokeOpacity={0.2} strokeWidth={3} />);
+  for (let i = -10; i <= 10; i += 2) {
+    const bx = vp + i * 380;
+    lines.push(<line key={"v" + i} x1={vp + (bx - vp) * 0.04} y1={horizon} x2={bx} y2={1380} stroke={INK} strokeOpacity={0.08} strokeWidth={2.5} />);
   }
   const rows: React.ReactNode[] = [];
-  const n = kind === "tile" ? 6 : 5;
+  const n = kind === "tile" ? 5 : 4;
   for (let r = 1; r <= n; r++) {
     const u = (r / n) ** 1.9;
     const y = horizon + u * (1380 - horizon);
-    rows.push(<line key={"h" + r} x1={-700} y1={y} x2={2620} y2={y} stroke={INK} strokeOpacity={0.2} strokeWidth={2.5 + u * 3} />);
+    rows.push(<line key={"h" + r} x1={-700} y1={y} x2={2620} y2={y} stroke={INK} strokeOpacity={0.08} strokeWidth={2 + u * 2} />);
   }
   return (
     <g>
@@ -223,7 +223,7 @@ export const Floor: React.FC<{ horizon: number; vp: number; c1: string; c2: stri
         </linearGradient>
       </defs>
       <g clipPath="url(#floorClip)">{kind === "tile" ? rows : null}{lines}{kind === "plank" ? rows.filter((_, i) => i % 2 === 0) : null}</g>
-      <line x1={-700} y1={horizon} x2={2620} y2={horizon} stroke={INK} strokeWidth={6} />
+      <line x1={-700} y1={horizon} x2={2620} y2={horizon} stroke={INK} strokeOpacity={0.45} strokeWidth={4} />
     </g>
   );
 };
@@ -244,14 +244,14 @@ export const Vignette: React.FC<{ strength?: number; tint?: string }> = ({ stren
   <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: `radial-gradient(ellipse 70% 72% at 50% 52%, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, ${tint}${Math.round(strength * 255).toString(16).padStart(2, "0")} 100%)` }} />
 );
 
-export const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 12 }) => {
+export const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 8 }) => {
   const dots: React.ReactNode[] = [];
   for (let i = 0; i < n; i++) {
     const sx = (i * 389.7) % 1920, sy = (i * 211.3) % 900 + 60;
-    const x = (sx + Math.sin(t * 0.21 + i) * 40 + t * (6 + (i % 5))) % 1920;
-    const y = sy + Math.sin(t * 0.33 + i * 1.7) * 28 - t * 2;
-    const r = 1.4 + (i % 4) * 0.7;
-    dots.push(<circle key={i} cx={x} cy={((y % 900) + 900) % 900 + 60} r={r} fill="#FFE6B8" opacity={0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.9 + i))} />);
+    const x = (sx + Math.sin(t * 0.21 + i) * 32 + t * (5 + (i % 4))) % 1920;
+    const y = sy + Math.sin(t * 0.33 + i * 1.7) * 20 - t * 2;
+    const r = 1.4 + (i % 3) * 0.6;
+    dots.push(<circle key={i} cx={x} cy={((y % 900) + 900) % 900 + 60} r={r} fill="#FFE6B8" opacity={0.14 + 0.14 * (0.5 + 0.5 * Math.sin(t * 0.9 + i))} />);
   }
   return <svg style={{ position: "absolute", inset: 0, pointerEvents: "none" }} width={1920} height={1080}>{dots}</svg>;
 };
@@ -339,15 +339,15 @@ export const Couch: React.FC<{ x: number; y: number; w?: number; s?: number; c?:
 );
 
 export const Brazier: React.FC<{ x: number; y: number; s?: number; t: number }> = ({ x, y, s = 1, t }) => {
-  const f = 1 + 0.1 * Math.sin(t * 15) + 0.06 * Math.sin(t * 26);
+  const f = 1 + 0.035 * Math.sin(t * 5) + 0.02 * Math.sin(t * 8.5);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <ellipse cx={0} cy={3} rx={60} ry={10} fill="#000" opacity={0.3} />
-      <circle cx={0} cy={-130} r={140 * f} fill="url(#torchGlow)" opacity={0.8} />
-      <path d="M -40 -96 L -54 0 M 40 -96 L 54 0 M 0 -96 L 0 -4" stroke={INK} strokeWidth={9} strokeLinecap="round" />
+      <circle cx={0} cy={-130} r={140 * f} fill="url(#torchGlow)" opacity={0.75} />
+      <path d="M -40 -96 L -54 0 M 40 -96 L 54 0 M 0 -96 L 0 -4" stroke={INK} strokeOpacity={0.7} strokeWidth={7} strokeLinecap="round" />
       <path d="M -52 -100 C -50 -66 50 -66 52 -100 Z" fill={PAL.stoneDark} {...O} />
-      <ellipse cx={0} cy={-100} rx={52} ry={11} fill="#3A1E26" {...O} strokeWidth={4} />
-      <path d={`M 0 -168 C -26 -142 -22 -112 0 -102 C 22 -112 26 -142 0 -168 Z`} transform={`translate(0 ${(1 - f) * 100}) scale(1 ${f})`} fill="#FF9A3A" {...O} strokeWidth={4} />
+      <ellipse cx={0} cy={-100} rx={52} ry={11} fill="#3A1E26" {...O} strokeWidth={3} />
+      <path d={`M 0 -168 C -26 -142 -22 -112 0 -102 C 22 -112 26 -142 0 -168 Z`} transform={`translate(0 ${(1 - f) * 100}) scale(1 ${f})`} fill="#FF9A3A" />
       <path d="M 0 -144 C -10 -128 -8 -114 0 -108 C 8 -114 10 -128 0 -144 Z" fill="#FFE29A" />
     </g>
   );
