@@ -36,8 +36,8 @@ const OtsSilhouette: React.FC<{ side: "left" | "right" }> = ({ side }) => {
 
 /** Shot composition (screen coordinates at zoom 1, canvas 1920x1080, safe area y 120..1010). */
 const FRAMING: Record<string, Framing> = {
-  S01: { set: "palace_quarters_day", cam: { x0: -34, y0: 8, z0: 1.0, x1: 34, y1: -8, z1: 1.11 },
-    chars: [{ id: "mother", x: 1000, foot: 860, s: 0.8, turn: -0.22, baby: { dx: -0.1, dy: 0.48, s: 0.0023 } }, { id: "servant_b", x: 470, foot: 760, s: 0.9, turn: 0.25 }] },
+  S01: { set: "palace_quarters_day", cam: { x0: -34, y0: 8, z0: 1.0, x1: 34, y1: -8, z1: 1.12 },
+    chars: [{ id: "mother", x: 960, foot: 860, s: 0.8, turn: -0.22, baby: { dx: -0.1, dy: 0.48, s: 0.0023 } }, { id: "servant_b", x: 470, foot: 760, s: 0.9, turn: 0.25 }] },
   S02: { big: 1, set: "courtyard_day", dof: 1.4, cam: { x0: 12, y0: 0, z0: 1.01, x1: -8, y1: -2, z1: 1.04 },
     chars: [{ id: "mother", x: 900, foot: 1250, s: 0.78, turn: 0.18 }],
     fg: () => <OtsSilhouette side="right" /> },
@@ -64,7 +64,7 @@ const FRAMING: Record<string, Framing> = {
       { y: 880, node: <Amphora x={440} y={910} s={1.65} /> },
       { y: 920, node: <Table x={980} y={1020} w={760} h={250}><Bowl x={230} y={0} s={1.4} fruit /><Goblet x={-290} y={0} s={1.55} /></Table> },
       { y: 960, node: (
-        <g transform={`translate(970 818) rotate(${-4 + Math.sin(t * 2.2) * 1.4})`}>
+        <g transform={`translate(970 ${818 + Math.sin(t * 2.5) * 4}) rotate(${-4 + Math.sin(t * 2.5) * 2.2})`}>
           <ellipse cx={6} cy={42} rx={155} ry={18} fill="#000" opacity={0.28} />
           <path d="M -110 -22 C -170 -56 -190 24 -140 32 C -100 38 -118 -2 -84 -10" fill="none" stroke="#6B4A2E" strokeWidth={7} strokeLinecap="round" />
           <path d="M -130 -18 L 130 -18 L 150 22 L 130 62 L -130 62 L -150 22 Z" fill="#B88A56" {...O} />
