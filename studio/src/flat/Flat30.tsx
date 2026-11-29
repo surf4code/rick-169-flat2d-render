@@ -59,12 +59,12 @@ const FRAMING: Record<string, Framing> = {
     fg: () => <Amphora x={1790} y={1320} s={3.6} c="#17101D" band="#17101D" /> },
   S09: { set: "courtyard_day", dof: 1.2, cam: { x0: -16, y0: 0, z0: 1.0, x1: 16, y1: 0, z1: 1.05 },
     chars: [{ id: "scribe", x: 1250, foot: 890, s: 0.82, turn: -0.28 }, { id: "mother", x: 620, foot: 940, s: 0.74, turn: 0.26, collar: true }] },
-  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -32, y0: -6, z0: 1.24, x1: 32, y1: -6, z1: 1.38 }, chars: [],
+  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -18, y0: -6, z0: 1.24, x1: 18, y1: -6, z1: 1.30 }, chars: [],
     items: (t) => [
       { y: 880, node: <Amphora x={440} y={910} s={1.65} /> },
       { y: 920, node: <Table x={980} y={1020} w={760} h={250}><Bowl x={230} y={0} s={1.4} fruit /><Goblet x={-290} y={0} s={1.55} /></Table> },
       { y: 960, node: (
-        <g transform={`translate(970 ${818 + Math.sin(t * 2.5) * 6}) rotate(${-4 + Math.sin(t * 2.5) * 3.0})`}>
+        <g transform={`translate(970 ${818 + Math.sin(t * 3.1) * 10}) rotate(${-4 + Math.sin(t * 3.1) * 4.2})`}>
           <ellipse cx={6} cy={42} rx={155} ry={18} fill="#000" opacity={0.28} />
           <path d="M -110 -22 C -170 -56 -190 24 -140 32 C -100 38 -118 -2 -84 -10" fill="none" stroke="#6B4A2E" strokeWidth={7} strokeLinecap="round" />
           <path d="M -130 -18 L 130 -18 L 150 22 L 130 62 L -130 62 L -150 22 Z" fill="#B88A56" {...O} />
@@ -73,7 +73,7 @@ const FRAMING: Record<string, Framing> = {
           <text x={0} y={42} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={800} fontSize={24} fill="#3A2318" letterSpacing={2}>THE EMPEROR</text>
         </g>) },
     ] },
-  S11: { big: 1, set: "palace_corridor_day", dof: 1.6, cam: { x0: 10, y0: 0, z0: 1.02, x1: -6, y1: 0, z1: 1.05 },
+  S11: { big: 1, set: "palace_corridor_day", dof: 1.6, cam: { x0: 6, y0: 0, z0: 1.02, x1: -4, y1: 0, z1: 1.04 },
     chars: [{ id: "mother", x: 990, foot: 1320, s: 0.72, turn: 0.16 }] },
 };
 
@@ -145,7 +145,7 @@ export const Flat30: React.FC<{ plan?: any }> = () => {
       <Cam.Provider value={cam}>
         {/* Defocused background sets & props */}
         {setOut.bg}
-        <Layer p={1} blur={3.6}>
+        <Layer p={1} blur={4.4}>
           {setOut.items.map((it, i) => <g key={i}>{it.node}</g>)}
           {shot.id === "S09" && <Table x={1250} y={990} w={440} h={200}><Scroll x={-40} y={0} s={1.5} /><Goblet x={120} y={0} s={1.4} /></Table>}
         </Layer>

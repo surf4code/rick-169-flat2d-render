@@ -270,7 +270,7 @@ export const Char: React.FC<{
     [id, emotion, Math.floor(frame / 2), talking, Math.round(turn * 24), collar, fps]
   );
   const inner = mk.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-  const wideK = h > 850 ? 0.42 : h > 700 ? 0.96 : 2.15;
+  const wideK = h > 800 ? 0.42 : h > 600 ? 1.15 : 2.15;
   const sway = Math.sin(t * 1.55 + swayPhase) * 2.8 * wideK;
   const bob = Math.sin(t * 2.7 + swayPhase) * 9.5 * wideK;
   const breath = 1 + 0.026 * wideK * Math.sin(t * 2.8 + swayPhase);
@@ -287,8 +287,8 @@ export const BabyImg: React.FC<{ x: number; y: number; s: number; t: number; roc
   const blink = t % 3.4 > 3.2;
   const mk = React.useMemo(() => babyMarkup(blink), [blink]);
   const inner = mk.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-  const sway = Math.sin(t * 1.8) * 5.2 * rock;
-  const bob = Math.sin(t * 2.6) * 8.5;
+  const sway = Math.sin(t * 2.0) * 7.5 * rock;
+  const bob = Math.sin(t * 2.8) * 12.0;
   const br = 1 + 0.02 * Math.sin(t * 2.6);
   return <g transform={`translate(${x} ${y + bob}) rotate(${rot + sway}) scale(${s * br} ${s / br}) translate(-140 -230)`} dangerouslySetInnerHTML={{ __html: inner }} />;
 };
