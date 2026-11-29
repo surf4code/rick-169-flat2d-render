@@ -145,7 +145,7 @@ export function banquet(t: number, night: boolean): SetOut {
   const H = 600;
   const bg = (
     <>
-      <Layer p={0.3} zk={0.4} blur={4.5}>
+      <Layer p={0.3} zk={0.4} blur={5.5}>
         <Wall y1={-300} y2={H} top="#312038" bottom="#4E3142" id="bWall" />
         <WallMarks y1={-300} y2={H - 120} />
         <GreekKey y={150} />
@@ -161,11 +161,11 @@ export function banquet(t: number, night: boolean): SetOut {
         <Banner x={610} y={150} w={110} h={300} c={PAL.red} />
         <Banner x={1310} y={150} w={110} h={300} c={PAL.red} />
       </Layer>
-      <Layer p={0.7} zk={0.8} blur={3.2}>
+      <Layer p={0.7} zk={0.8} blur={4.2}>
         <Column x={110} y={H + 60} h={560} w={150} />
         <Column x={1810} y={H + 60} h={560} w={150} />
       </Layer>
-      <Layer p={1} blur={3.2}>
+      <Layer p={1} blur={4.2}>
         <Floor horizon={H} vp={960} c1="#3E2C37" c2="#61463E" kind="tile" />
         <path d="M 760 700 L 1160 700 L 1360 1010 L 560 1010 Z" fill={PAL.red} {...O} />
         <path d="M 800 720 L 1120 720 L 1280 990 L 640 990 Z" fill="none" stroke={PAL.ochre} strokeOpacity={0.6} strokeWidth={6} />
@@ -283,17 +283,17 @@ export function courtyard(t: number, night: boolean): SetOut {
         <circle cx={1280} cy={420} r={55} fill="#FFF1C8" opacity={0.32} />
         <path d="M -700 470 L -400 400 L -200 450 L 120 380 L 420 460 L 800 400 L 1200 470 L 1600 390 L 2000 460 L 2620 410 L 2620 600 L -700 600 Z" fill="#513D58" opacity={0.75} />
       </Layer>
-      <Layer p={0.3} zk={0.4} blur={4.2}>
+      <Layer p={0.3} zk={0.4} blur={5.2}>
         <g>{arches}</g>
         <rect x={-700} y={540} width={3320} height={60} fill="#4D394A" stroke={INK} strokeOpacity={0.35} strokeWidth={3} />
         <Cypress x={300} y={600} s={1.2} /><Cypress x={1560} y={600} s={1.4} />
       </Layer>
-      <Layer p={0.8} zk={0.85} blur={3.2}>
+      <Layer p={0.8} zk={0.85} blur={4.4}>
         <Column x={180} y={H + 40} h={520} w={130} c="#766059" />
         <Column x={1760} y={H + 40} h={520} w={130} c="#766059" />
         <rect x={-100} y={H - 520} width={560} height={40} fill="#766059" stroke={INK} strokeOpacity={0.4} strokeWidth={4} />
       </Layer>
-      <Layer p={1} blur={3.4}>
+      <Layer p={1} blur={4.6}>
         <Floor horizon={H} vp={960} c1="#54403E" c2="#70554B" kind="tile" />
         <path d="M 760 700 L 1160 700 L 1400 1010 L 520 1010 Z" fill="#A67850" opacity={0.14} />
       </Layer>
