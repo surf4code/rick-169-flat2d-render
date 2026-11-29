@@ -36,8 +36,8 @@ const OtsSilhouette: React.FC<{ side: "left" | "right" }> = ({ side }) => {
 
 /** Shot composition (screen coordinates at zoom 1, canvas 1920x1080, safe area y 120..1010). */
 const FRAMING: Record<string, Framing> = {
-  S01: { set: "palace_quarters_day", cam: { x0: -28, y0: 6, z0: 1.0, x1: 28, y1: -6, z1: 1.08 },
-    chars: [{ id: "mother", x: 1080, foot: 860, s: 0.8, turn: -0.22, baby: { dx: -0.1, dy: 0.48, s: 0.0023 } }, { id: "servant_b", x: 470, foot: 760, s: 0.9, turn: 0.25 }] },
+  S01: { set: "palace_quarters_day", cam: { x0: -32, y0: 8, z0: 1.0, x1: 32, y1: -8, z1: 1.1 },
+    chars: [{ id: "mother", x: 1060, foot: 860, s: 0.8, turn: -0.22, baby: { dx: -0.1, dy: 0.48, s: 0.0023 } }, { id: "servant_b", x: 470, foot: 760, s: 0.9, turn: 0.25 }] },
   S02: { big: 1, set: "courtyard_day", dof: 1.4, cam: { x0: 12, y0: 0, z0: 1.01, x1: -8, y1: -2, z1: 1.04 },
     chars: [{ id: "mother", x: 900, foot: 1250, s: 0.78, turn: 0.18 }],
     fg: () => <OtsSilhouette side="right" /> },
@@ -58,8 +58,7 @@ const FRAMING: Record<string, Framing> = {
     chars: [{ id: "servant_b", x: 1150, foot: 750, s: 0.85, turn: -0.24 }, { id: "mother", x: 640, foot: 890, s: 0.8, turn: 0.22, collar: true }],
     fg: () => <Amphora x={1790} y={1320} s={3.6} c="#17101D" band="#17101D" /> },
   S09: { set: "courtyard_day", dof: 1.2, cam: { x0: -16, y0: 0, z0: 1.0, x1: 16, y1: 0, z1: 1.05 },
-    chars: [{ id: "scribe", x: 1250, foot: 890, s: 0.82, turn: -0.28 }, { id: "mother", x: 620, foot: 940, s: 0.74, turn: 0.26, collar: true }],
-    items: () => [{ y: 930, node: <g style={{ filter: "blur(3px)" }}><Table x={1250} y={990} w={440} h={200}><Scroll x={-40} y={0} s={1.5} /><Goblet x={120} y={0} s={1.4} /></Table></g> }] },
+    chars: [{ id: "scribe", x: 1250, foot: 890, s: 0.82, turn: -0.28 }, { id: "mother", x: 620, foot: 940, s: 0.74, turn: 0.26, collar: true }] },
   S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -40, y0: -6, z0: 1.24, x1: 40, y1: -6, z1: 1.32 }, chars: [],
     items: () => [
       { y: 880, node: <Amphora x={440} y={910} s={1.65} /> },
@@ -145,7 +144,10 @@ export const Flat30: React.FC<{ plan?: any }> = () => {
       <Cam.Provider value={cam}>
         {/* Defocused background sets & props */}
         {setOut.bg}
-        <Layer p={1} blur={3.2}>{setOut.items.map((it, i) => <g key={i}>{it.node}</g>)}</Layer>
+        <Layer p={1} blur={3.6}>
+          {setOut.items.map((it, i) => <g key={i}>{it.node}</g>)}
+          {shot.id === "S09" && <Table x={1250} y={990} w={440} h={200}><Scroll x={-40} y={0} s={1.5} /><Goblet x={120} y={0} s={1.4} /></Table>}
+        </Layer>
         {/* Background mood grade + vignette behind focal characters so characters stay luminous */}
         <div style={{ position: "absolute", inset: 0, background: tint, mixBlendMode: "multiply", pointerEvents: "none" }} />
         <Vignette strength={night ? 0.68 : 0.58} />
