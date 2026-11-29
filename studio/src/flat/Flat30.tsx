@@ -50,7 +50,7 @@ const FRAMING: Record<string, Framing> = {
     chars: [{ id: "servant_a", x: 1200, foot: 790, s: 0.9, turn: -0.24 }, { id: "mother", x: 800, foot: 930, s: 0.74, turn: 0.26, collar: true }],
     items: () => [{ y: 935, node: <Bucket x={1000} y={950} s={1.5} /> }],
     fg: () => <OtsSilhouette side="left" /> },
-  S06: { set: "palace_quarters_day", dof: 1.8, cam: { x0: -14, y0: 0, z0: 1.48, x1: 14, y1: 8, z1: 1.58 }, chars: [],
+  S06: { set: "palace_quarters_day", dof: 1.8, cam: { x0: -16, y0: 0, z0: 1.48, x1: 16, y1: 10, z1: 1.62 }, chars: [],
     items: () => [{ y: 800, node: <Cushion x={960} y={850} s={2.1} /> }], insertBaby: { x: 960, y: 690, s: 1.22 } },
   S07: { big: 1, set: "palace_corridor_day", dof: 1.5, cam: { x0: -14, y0: 0, z0: 1.01, x1: 12, y1: -4, z1: 1.04 },
     chars: [{ id: "mother", x: 1010, foot: 1190, s: 0.72, turn: -0.22, baby: { dx: -0.1, dy: 0.48, s: 0.0023 } }] },
@@ -59,7 +59,7 @@ const FRAMING: Record<string, Framing> = {
     fg: () => <Amphora x={1790} y={1320} s={3.6} c="#17101D" band="#17101D" /> },
   S09: { set: "courtyard_day", dof: 1.2, cam: { x0: -16, y0: 0, z0: 1.0, x1: 16, y1: 0, z1: 1.05 },
     chars: [{ id: "scribe", x: 1250, foot: 890, s: 0.82, turn: -0.28 }, { id: "mother", x: 620, foot: 940, s: 0.74, turn: 0.26, collar: true }] },
-  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -26, y0: -6, z0: 1.24, x1: 26, y1: -6, z1: 1.32 }, chars: [],
+  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -32, y0: -6, z0: 1.24, x1: 32, y1: -6, z1: 1.38 }, chars: [],
     items: (t) => [
       { y: 880, node: <Amphora x={440} y={910} s={1.65} /> },
       { y: 920, node: <Table x={980} y={1020} w={760} h={250}><Bowl x={230} y={0} s={1.4} fruit /><Goblet x={-290} y={0} s={1.55} /></Table> },

@@ -67,8 +67,8 @@ export const MikoTag: React.FC<{ x: number; y: number; text: string; color: stri
   const cx = Math.min(1920 - 40, Math.max(40, x));
   return (
     <div style={{ position: "absolute", left: cx, top: Math.max(200, y) + float + (1 - a) * 18, opacity: a, transform: "translate(-50%, -100%)", display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <MikoBox size={26} pad={[8, 22]} track={3}>
-        <span style={{ display: "inline-block", width: 12, height: 12, borderRadius: 6, background: color, marginRight: 12, boxShadow: `0 0 10px ${color}` }} />{text}
+      <MikoBox size={22} pad={[6, 16]} track={2.5}>
+        <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: 5, background: color, marginRight: 10, boxShadow: `0 0 8px ${color}` }} />{text}
       </MikoBox>
       <div style={{ width: 2, height: 30, background: `linear-gradient(${WHITE}, rgba(244,240,232,0))` }} />
     </div>
@@ -84,9 +84,9 @@ export const MikoPlate: React.FC<{ text: string; sub?: string; frame: number; ap
   const short = !!sub && sub.length <= 10;
   return (
     <div style={{ position: "absolute", top: 90, left: 74, opacity: a * out, transform: `translateY(${(1 - a) * -10}px)` }}>
-      <MikoBox size={34} pad={[8, 24]} track={4} style={{ borderWidth: 2, padding: 3 }}>
+      <MikoBox size={28} pad={[6, 18]} track={3.5} style={{ borderWidth: 1.5, padding: 3 }}>
         {short ? `${text}, ${sub}` : text}
-        {!short && sub && <div style={{ fontSize: 16, letterSpacing: 2.5, fontWeight: 700, marginTop: 4, opacity: 0.9 }}>{sub}</div>}
+        {!short && sub && <div style={{ fontSize: 13, letterSpacing: 2, fontWeight: 700, marginTop: 3, opacity: 0.88 }}>{sub}</div>}
       </MikoBox>
     </div>
   );

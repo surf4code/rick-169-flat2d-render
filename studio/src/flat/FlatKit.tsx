@@ -270,7 +270,7 @@ export const Char: React.FC<{
     [id, emotion, Math.floor(frame / 2), talking, Math.round(turn * 24), collar, fps]
   );
   const inner = mk.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-  const wideK = h > 850 ? 0.50 : h > 700 ? 1.12 : 1.92;
+  const wideK = h > 850 ? 0.42 : h > 700 ? 0.96 : 2.15;
   const sway = Math.sin(t * 1.55 + swayPhase) * 2.8 * wideK;
   const bob = Math.sin(t * 2.7 + swayPhase) * 9.5 * wideK;
   const breath = 1 + 0.026 * wideK * Math.sin(t * 2.8 + swayPhase);
