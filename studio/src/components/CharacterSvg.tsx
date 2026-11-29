@@ -319,7 +319,7 @@ export const CharacterSvg: React.FC<CharacterSvgProps> = ({
   };
   const renderLimb2D = (a: [number, number], m: [number, number], b: [number, number], w: number, fillU: string, fillF: string, handR = 0) => (
     <g>
-      <path d={ribbon(a, m, b, w - 1.5, w - 5.5)} fill={fillU} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d={ribbon(a, m, b, w - 1.5, w - 5.5)} fill={fillU} stroke={INK} strokeWidth="2.0" strokeLinejoin="round" />
       <path d={ribbon([a[0] - 2, a[1] - 2], [m[0] - 2, m[1] - 2], [b[0] - 2, b[1] - 2], 3.2, 1.8)} fill="#FFF6DD" opacity="0.34" />
       {handR > 0 && <circle cx={b[0]} cy={b[1]} r={handR} fill={skin} stroke={INK} strokeWidth="2.2" />}
     </g>

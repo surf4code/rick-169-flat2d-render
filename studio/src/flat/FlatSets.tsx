@@ -147,8 +147,6 @@ export function banquet(t: number, night: boolean): SetOut {
     <>
       <Layer p={0.3} zk={0.4} blur={6.5}>
         <Wall y1={-300} y2={H} top="#312038" bottom="#4E3142" id="bWall" />
-        <WallMarks y1={-300} y2={H - 120} />
-        <GreekKey y={150} />
         <rect x={-700} y={126} width={3320} height={8} fill={PAL.trim} stroke={INK} strokeOpacity={0.4} strokeWidth={3} />
         {/* big arched openings with warm dusk sky */}
         {[260, 960, 1660].map((x) => (
@@ -283,12 +281,12 @@ export function courtyard(t: number, night: boolean): SetOut {
         <circle cx={1280} cy={420} r={55} fill="#FFF1C8" opacity={0.32} />
         <path d="M -700 470 L -400 400 L -200 450 L 120 380 L 420 460 L 800 400 L 1200 470 L 1600 390 L 2000 460 L 2620 410 L 2620 600 L -700 600 Z" fill="#513D58" opacity={0.75} />
       </Layer>
-      <Layer p={0.3} zk={0.4} blur={5.2}>
+      <Layer p={0.3} zk={0.4} blur={6.0}>
         <g>{arches}</g>
         <rect x={-700} y={540} width={3320} height={60} fill="#4D394A" stroke={INK} strokeOpacity={0.35} strokeWidth={3} />
         <Cypress x={300} y={600} s={1.2} /><Cypress x={1560} y={600} s={1.4} />
       </Layer>
-      <Layer p={0.8} zk={0.85} blur={4.4}>
+      <Layer p={0.8} zk={0.85} blur={5.5}>
         <Column x={180} y={H + 40} h={520} w={130} c="#766059" />
         <Column x={1760} y={H + 40} h={520} w={130} c="#766059" />
         <rect x={-100} y={H - 520} width={560} height={40} fill="#766059" stroke={INK} strokeOpacity={0.4} strokeWidth={4} />
