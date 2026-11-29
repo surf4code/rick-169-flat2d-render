@@ -64,7 +64,7 @@ const FRAMING: Record<string, Framing> = {
       { y: 880, node: <Amphora x={440} y={910} s={1.65} /> },
       { y: 920, node: <Table x={980} y={1020} w={760} h={250}><Bowl x={230} y={0} s={1.4} fruit /><Goblet x={-290} y={0} s={1.55} /></Table> },
       { y: 960, node: (
-        <g transform={`translate(970 ${818 + Math.sin(t * 2.5) * 4}) rotate(${-4 + Math.sin(t * 2.5) * 2.2})`}>
+        <g transform={`translate(970 ${818 + Math.sin(t * 2.5) * 6}) rotate(${-4 + Math.sin(t * 2.5) * 3.0})`}>
           <ellipse cx={6} cy={42} rx={155} ry={18} fill="#000" opacity={0.28} />
           <path d="M -110 -22 C -170 -56 -190 24 -140 32 C -100 38 -118 -2 -84 -10" fill="none" stroke="#6B4A2E" strokeWidth={7} strokeLinecap="round" />
           <path d="M -130 -18 L 130 -18 L 150 22 L 130 62 L -130 62 L -150 22 Z" fill="#B88A56" {...O} />
@@ -117,7 +117,8 @@ export const Flat30: React.FC<{ plan?: any }> = () => {
     );
     const body = prev ? (<>{mk(prev, 1, "p")}{mk(cur, smooth(a), "c")}</>) : mk(cur, 1, "c");
     const baby = c.baby ? <BabyImg x={c.x + c.baby.dx * h} y={c.foot - c.baby.dy * h} s={c.baby.s * h} t={t} rock={0.5} rot={-8} /> : null;
-    return { y: c.foot, node: <g key={"ch" + i}>{body}{baby}</g> };
+    const isBgChar = shot.id === "S04" && c.id === "palace_guard";
+    return { y: c.foot, node: <g key={"ch" + i} style={isBgChar ? { filter: "blur(1.8px)" } : undefined}>{body}{baby}</g> };
   });
   const insertBaby = fr.insertBaby ? [{ y: 900, node: <BabyImg key="ib" x={fr.insertBaby.x} y={fr.insertBaby.y} s={fr.insertBaby.s} t={t} rock={0.3} /> }] : [];
   const fgItems: Item[] = [...(fr.items ? fr.items(t) : []), ...charItems, ...insertBaby].sort((a, b) => a.y - b.y);

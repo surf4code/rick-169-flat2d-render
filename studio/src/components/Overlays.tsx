@@ -52,8 +52,8 @@ const MIKO_FONT = "'Arial Black', 'Helvetica Neue', Arial, sans-serif";
 const WHITE = "#F4F0E8";
 /** Miko's location/time plate: dark navy glass box, double rounded white border, bold white geometric caps. */
 const MikoBox: React.FC<{ children: React.ReactNode; size: number; pad: [number, number]; track: number; style?: React.CSSProperties }> = ({ children, size, pad, track, style }) => (
-  <div style={{ border: `3px solid ${WHITE}`, borderRadius: 16, padding: 5, boxShadow: "0 8px 26px rgba(8,4,16,0.5)", display: "inline-block", ...style }}>
-    <div style={{ border: `2px solid ${WHITE}`, borderRadius: 10, background: "rgba(26,22,54,0.88)", padding: `${pad[0]}px ${pad[1]}px`, color: WHITE, fontFamily: MIKO_FONT, fontWeight: 900, fontSize: size, letterSpacing: track, textTransform: "uppercase", whiteSpace: "nowrap", lineHeight: 1.05, textAlign: "center" }}>
+  <div style={{ border: "2px solid rgba(244,240,232,0.72)", borderRadius: 14, padding: 4, boxShadow: "0 8px 24px rgba(8,4,16,0.45)", display: "inline-block", ...style }}>
+    <div style={{ border: "1.5px solid rgba(244,240,232,0.85)", borderRadius: 10, background: "rgba(26,22,54,0.88)", padding: `${pad[0]}px ${pad[1]}px`, color: WHITE, fontFamily: MIKO_FONT, fontWeight: 800, fontSize: size, letterSpacing: track, textTransform: "uppercase", whiteSpace: "nowrap", lineHeight: 1.05, textAlign: "center" }}>
       {children}
     </div>
   </div>
