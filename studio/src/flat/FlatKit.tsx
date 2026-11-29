@@ -270,9 +270,9 @@ export const Char: React.FC<{
     [id, emotion, Math.floor(frame / 2), talking, Math.round(turn * 24), collar, fps]
   );
   const inner = mk.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
-  const sway = Math.sin(t * 0.9 + swayPhase) * 0.5;
-  const bob = Math.sin(t * 1.7 + swayPhase) * 2.2;
-  const breath = 1 + 0.007 * Math.sin(t * 2.2 + swayPhase);
+  const sway = Math.sin(t * 1.15 + swayPhase) * 1.5;
+  const bob = Math.sin(t * 2.1 + swayPhase) * 5.2;
+  const breath = 1 + 0.016 * Math.sin(t * 2.5 + swayPhase);
   const sx = flip ? -k : k;
   return (
     <g transform={`translate(${x} ${foot + bob}) rotate(${sway}) scale(${breath}) translate(0 0)`}>

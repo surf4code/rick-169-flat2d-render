@@ -99,8 +99,8 @@ export const MikoStamp: React.FC<{ text: string; frame: number; appearFrame: num
   const pop = a < 1 ? 1.4 - 0.4 * a : 1;
   return (
     <svg width={520} height={150} viewBox="-260 -75 520 150" style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(-7deg) scale(${pop})`, opacity: a, overflow: "visible", pointerEvents: "none" }}>
-      <rect x={-236} y={-58} width={472} height={116} rx={16} fill="rgba(216,53,58,0.10)" stroke="#D8353A" strokeWidth={8} strokeDasharray="175 18 175 18" />
-      <rect x={-224} y={-46} width={448} height={92} rx={10} fill="none" stroke="#D8353A" strokeWidth={3} strokeOpacity={0.7} />
+      <rect x={-236} y={-58} width={472} height={116} rx={16} fill="rgba(216,53,58,0.12)" stroke="#D8353A" strokeWidth={8} strokeDasharray="240 20" strokeDashoffset={60} />
+      <rect x={-224} y={-46} width={448} height={92} rx={10} fill="none" stroke="#D8353A" strokeWidth={3} strokeOpacity={0.75} />
       <text x={0} y={24} textAnchor="middle" fontFamily="'Arial Black', Impact, sans-serif" fontWeight={900} fontSize={72} fill="#D8353A" letterSpacing={5}>{text}</text>
     </svg>
   );

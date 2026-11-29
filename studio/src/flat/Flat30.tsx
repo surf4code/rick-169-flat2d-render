@@ -36,7 +36,7 @@ const OtsSilhouette: React.FC<{ side: "left" | "right" }> = ({ side }) => {
 
 /** Shot composition (screen coordinates at zoom 1, canvas 1920x1080, safe area y 120..1010). */
 const FRAMING: Record<string, Framing> = {
-  S01: { set: "palace_quarters_day", cam: { x0: -18, y0: 4, z0: 1.0, x1: 14, y1: -4, z1: 1.04 },
+  S01: { set: "palace_quarters_day", cam: { x0: -26, y0: 6, z0: 1.0, x1: 22, y1: -6, z1: 1.06 },
     chars: [{ id: "mother", x: 1130, foot: 860, s: 0.8, turn: -0.22, baby: { dx: -0.1, dy: 0.48, s: 0.0023 } }, { id: "servant_b", x: 470, foot: 760, s: 0.9, turn: 0.25 }] },
   S02: { big: 1, set: "courtyard_day", dof: 1.4, cam: { x0: 12, y0: 0, z0: 1.01, x1: -8, y1: -2, z1: 1.04 },
     chars: [{ id: "mother", x: 900, foot: 1250, s: 0.78, turn: 0.18 }],
@@ -46,7 +46,7 @@ const FRAMING: Record<string, Framing> = {
     fg: () => <OtsSilhouette side="right" /> },
   S04: { set: "banquet_hall_day", cam: { x0: 12, y0: 14, z0: 1.0, x1: -10, y1: 4, z1: 1.03 },
     chars: [{ id: "palace_guard", x: 350, foot: 760, s: 0.8, turn: 0.22 }, { id: "palace_guard", x: 1570, foot: 760, s: 0.8, turn: 0.22, flip: true }, { id: "emperor", x: 960, foot: 940, s: 0.85, turn: -0.14 }] },
-  S05: { set: "palace_kitchen_day", night: true, cam: { x0: -22, y0: 0, z0: 1.0, x1: 0, y1: 0, z1: 1.03 },
+  S05: { set: "palace_kitchen_day", night: true, cam: { x0: -28, y0: 0, z0: 1.0, x1: 8, y1: 0, z1: 1.04 },
     chars: [{ id: "servant_a", x: 1230, foot: 790, s: 0.9, turn: -0.24 }, { id: "mother", x: 720, foot: 930, s: 0.74, turn: 0.26, collar: true }],
     items: () => [{ y: 935, node: <Bucket x={1000} y={950} s={1.5} /> }],
     fg: () => <OtsSilhouette side="left" /> },
@@ -54,13 +54,13 @@ const FRAMING: Record<string, Framing> = {
     items: () => [{ y: 800, node: <Cushion x={960} y={850} s={2.1} /> }], insertBaby: { x: 960, y: 690, s: 1.22 } },
   S07: { big: 1, set: "palace_corridor_day", dof: 1.5, cam: { x0: -14, y0: 0, z0: 1.01, x1: 12, y1: -4, z1: 1.04 },
     chars: [{ id: "mother", x: 1010, foot: 1190, s: 0.72, turn: -0.22, baby: { dx: -0.1, dy: 0.48, s: 0.0023 } }] },
-  S08: { set: "palace_quarters_day", night: true, cam: { x0: 18, y0: 0, z0: 1.0, x1: -6, y1: 0, z1: 1.03 },
+  S08: { set: "palace_quarters_day", night: true, cam: { x0: 24, y0: 0, z0: 1.0, x1: -10, y1: 0, z1: 1.04 },
     chars: [{ id: "servant_b", x: 1150, foot: 750, s: 0.85, turn: -0.24 }, { id: "mother", x: 640, foot: 890, s: 0.8, turn: 0.22, collar: true }],
     fg: () => <Amphora x={1790} y={1320} s={3.6} c="#17101D" band="#17101D" /> },
   S09: { set: "courtyard_day", dof: 1.2, cam: { x0: -12, y0: 0, z0: 1.0, x1: 12, y1: 0, z1: 1.03 },
     chars: [{ id: "scribe", x: 1250, foot: 890, s: 0.82, turn: -0.28 }, { id: "mother", x: 620, foot: 940, s: 0.74, turn: 0.26, collar: true }],
     items: () => [{ y: 930, node: <Table x={1250} y={990} w={440} h={200}><Scroll x={-40} y={0} s={1.5} /><Goblet x={120} y={0} s={1.4} /></Table> }] },
-  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -18, y0: -6, z0: 1.24, x1: 18, y1: -6, z1: 1.28 }, chars: [],
+  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -28, y0: -6, z0: 1.24, x1: 28, y1: -6, z1: 1.30 }, chars: [],
     items: () => [
       { y: 880, node: <Amphora x={440} y={910} s={1.65} /> },
       { y: 920, node: <Table x={980} y={1020} w={760} h={250}><Bowl x={230} y={0} s={1.4} fruit /><Goblet x={-290} y={0} s={1.55} /></Table> },
@@ -112,8 +112,9 @@ export const Flat30: React.FC<{ plan?: any }> = () => {
     const [cur, prev, a] = emoAt(tr?.emotion ?? "neutral", local);
     const h = hOf(fr.set, c.foot, c.s ?? 1, fr.big);
     const turn = (c.turn ?? 0) + Math.sin(t * 0.55 + i) * 0.03;
+    const talk = 0.04 + 0.14 * Math.max(0, Math.sin(t * 9.5 + i * 2.1) * Math.sin(t * 2.4 + i));
     const mk = (emo: string, op: number, k: string) => (
-      <g key={k} opacity={op}><Char id={c.id} emotion={emo} x={c.x} foot={c.foot} h={h} frame={frame} fps={fps} turn={turn} flip={c.flip} collar={c.collar} swayPhase={i * 1.7} talking={0.05} /></g>
+      <g key={k} opacity={op}><Char id={c.id} emotion={emo} x={c.x} foot={c.foot} h={h} frame={frame} fps={fps} turn={turn} flip={c.flip} collar={c.collar} swayPhase={i * 1.7} talking={talk} /></g>
     );
     const body = prev ? (<>{mk(prev, 1, "p")}{mk(cur, smooth(a), "c")}</>) : mk(cur, 1, "c");
     const baby = c.baby ? <BabyImg x={c.x + c.baby.dx * h} y={c.foot - c.baby.dy * h} s={c.baby.s * h} t={t} rock={0.5} rot={-8} /> : null;
@@ -132,9 +133,9 @@ export const Flat30: React.FC<{ plan?: any }> = () => {
     return <MikoTag key={i} x={p.x} y={Math.max(p.y, 185)} text={tg.text} color={tg.color} frame={frame} appearFrame={Math.round((shot.start + tg.at) * fps)} fps={fps} />;
   });
 
-  // Hard cuts between shots; black fade only at video opening and ending
-  const idx = shots.indexOf(shot), D = 0.2;
-  const fadeA = Math.max(idx === 0 ? 1 - clamp01(local / D) : 0, idx === shots.length - 1 ? clamp01((local - (dur - D)) / D) : 0);
+  // Hard cuts between shots; quick 0.1s fade only at video opening and 0.2s at ending
+  const idx = shots.indexOf(shot);
+  const fadeA = Math.max(idx === 0 ? 1 - clamp01(local / 0.08) : 0, idx === shots.length - 1 ? clamp01((local - (dur - 0.2)) / 0.2) : 0);
   const tint = night ? "rgba(48,38,94,0.22)" : "rgba(62,44,116,0.16)";
 
   return (

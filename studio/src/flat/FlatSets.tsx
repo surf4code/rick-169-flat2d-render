@@ -145,32 +145,30 @@ export function banquet(t: number, night: boolean): SetOut {
   const H = 600;
   const bg = (
     <>
-      <Layer p={0.3} zk={0.4} blur={3.6}>
-        <Wall y1={-300} y2={H} top="#3B2641" bottom="#5C3A4C" id="bWall" />
+      <Layer p={0.3} zk={0.4} blur={4.5}>
+        <Wall y1={-300} y2={H} top="#312038" bottom="#4E3142" id="bWall" />
         <WallMarks y1={-300} y2={H - 120} />
         <GreekKey y={150} />
-        <rect x={-700} y={126} width={3320} height={10} fill={PAL.trim} stroke={INK} strokeWidth={4} />
-        {/* big arched openings with sky */}
+        <rect x={-700} y={126} width={3320} height={8} fill={PAL.trim} stroke={INK} strokeOpacity={0.4} strokeWidth={3} />
+        {/* big arched openings with warm dusk sky */}
         {[260, 960, 1660].map((x) => (
           <g key={x}>
             <path d={`M ${x - 170} ${H} L ${x - 170} 300 A 170 170 0 0 1 ${x + 170} 300 L ${x + 170} ${H} Z`} fill={PAL.stone} {...O} />
-            <path d={`M ${x - 140} ${H} L ${x - 140} 304 A 140 140 0 0 1 ${x + 140} 304 L ${x + 140} ${H} Z`} fill="#CFA86C" {...O} strokeWidth={4} />
-            <path d={`M ${x - 140} ${H} L ${x - 140} 450 L ${x + 140} 450 L ${x + 140} ${H} Z`} fill="#B9573E" opacity={0.35} />
+            <path d={`M ${x - 140} ${H} L ${x - 140} 304 A 140 140 0 0 1 ${x + 140} 304 L ${x + 140} ${H} Z`} fill="#A68256" {...O} strokeWidth={3} />
+            <path d={`M ${x - 140} ${H} L ${x - 140} 450 L ${x + 140} 450 L ${x + 140} ${H} Z`} fill="#8F4838" opacity={0.35} />
           </g>
         ))}
         <Banner x={610} y={150} w={110} h={300} c={PAL.red} />
         <Banner x={1310} y={150} w={110} h={300} c={PAL.red} />
-        <Banner x={-40} y={150} w={110} h={300} c={PAL.teal} />
-        <Banner x={1960} y={150} w={110} h={300} c={PAL.teal} />
       </Layer>
-      <Layer p={0.7} zk={0.8} blur={2.2}>
+      <Layer p={0.7} zk={0.8} blur={3.2}>
         <Column x={110} y={H + 60} h={560} w={150} />
         <Column x={1810} y={H + 60} h={560} w={150} />
       </Layer>
-      <Layer p={1} blur={2.4}>
-        <Floor horizon={H} vp={960} c1="#4A3440" c2="#7A5848" kind="tile" />
+      <Layer p={1} blur={3.2}>
+        <Floor horizon={H} vp={960} c1="#3E2C37" c2="#61463E" kind="tile" />
         <path d="M 760 700 L 1160 700 L 1360 1010 L 560 1010 Z" fill={PAL.red} {...O} />
-        <path d="M 800 720 L 1120 720 L 1280 990 L 640 990 Z" fill="none" stroke={PAL.ochre} strokeOpacity={0.7} strokeWidth={6} />
+        <path d="M 800 720 L 1120 720 L 1280 990 L 640 990 Z" fill="none" stroke={PAL.ochre} strokeOpacity={0.6} strokeWidth={6} />
       </Layer>
     </>
   );
@@ -278,26 +276,26 @@ export function courtyard(t: number, night: boolean): SetOut {
   }
   const bg = (
     <>
-      <Layer p={0.12} zk={0.2} blur={5.2}>
-        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6D5682" /><stop offset="0.55" stopColor="#B87E64" /><stop offset="1" stopColor="#CE9C74" /></linearGradient></defs>
+      <Layer p={0.12} zk={0.2} blur={6.0}>
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#58466B" /><stop offset="0.55" stopColor="#9A6856" /><stop offset="1" stopColor="#B08464" /></linearGradient></defs>
         <rect x={-700} y={-300} width={3320} height={H + 300} fill="url(#sky)" />
-        <circle cx={1280} cy={420} r={140} fill="#FFD9A0" opacity={0.35} />
-        <circle cx={1280} cy={420} r={60} fill="#FFF1C8" opacity={0.45} />
-        <path d="M -700 470 L -400 400 L -200 450 L 120 380 L 420 460 L 800 400 L 1200 470 L 1600 390 L 2000 460 L 2620 410 L 2620 600 L -700 600 Z" fill="#634B69" opacity={0.7} />
+        <circle cx={1280} cy={420} r={140} fill="#FFD9A0" opacity={0.25} />
+        <circle cx={1280} cy={420} r={55} fill="#FFF1C8" opacity={0.32} />
+        <path d="M -700 470 L -400 400 L -200 450 L 120 380 L 420 460 L 800 400 L 1200 470 L 1600 390 L 2000 460 L 2620 410 L 2620 600 L -700 600 Z" fill="#513D58" opacity={0.75} />
       </Layer>
-      <Layer p={0.3} zk={0.4} blur={3.4}>
+      <Layer p={0.3} zk={0.4} blur={4.2}>
         <g>{arches}</g>
-        <rect x={-700} y={540} width={3320} height={60} fill="#5C4458" stroke={INK} strokeOpacity={0.4} strokeWidth={3} />
+        <rect x={-700} y={540} width={3320} height={60} fill="#4D394A" stroke={INK} strokeOpacity={0.35} strokeWidth={3} />
         <Cypress x={300} y={600} s={1.2} /><Cypress x={1560} y={600} s={1.4} />
       </Layer>
-      <Layer p={0.8} zk={0.85} blur={2.4}>
-        <Column x={180} y={H + 40} h={520} w={130} c="#8E756B" />
-        <Column x={1760} y={H + 40} h={520} w={130} c="#8E756B" />
-        <rect x={-100} y={H - 520} width={560} height={40} fill="#8E756B" stroke={INK} strokeOpacity={0.45} strokeWidth={4} />
+      <Layer p={0.8} zk={0.85} blur={3.2}>
+        <Column x={180} y={H + 40} h={520} w={130} c="#766059" />
+        <Column x={1760} y={H + 40} h={520} w={130} c="#766059" />
+        <rect x={-100} y={H - 520} width={560} height={40} fill="#766059" stroke={INK} strokeOpacity={0.4} strokeWidth={4} />
       </Layer>
-      <Layer p={1} blur={2.6}>
-        <Floor horizon={H} vp={960} c1="#6B524E" c2="#8C6B5C" kind="tile" />
-        <path d="M 760 700 L 1160 700 L 1400 1010 L 520 1010 Z" fill="#C48F5F" opacity={0.14} />
+      <Layer p={1} blur={3.4}>
+        <Floor horizon={H} vp={960} c1="#54403E" c2="#70554B" kind="tile" />
+        <path d="M 760 700 L 1160 700 L 1400 1010 L 520 1010 Z" fill="#A67850" opacity={0.14} />
       </Layer>
     </>
   );
