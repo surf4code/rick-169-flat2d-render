@@ -59,7 +59,7 @@ const FRAMING: Record<string, Framing> = {
     fg: () => <Amphora x={1790} y={1320} s={3.6} c="#17101D" band="#17101D" /> },
   S09: { set: "courtyard_day", dof: 1.2, cam: { x0: -16, y0: 0, z0: 1.0, x1: 16, y1: 0, z1: 1.05 },
     chars: [{ id: "scribe", x: 1250, foot: 890, s: 0.82, turn: -0.28 }, { id: "mother", x: 620, foot: 940, s: 0.74, turn: 0.26, collar: true }] },
-  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -40, y0: -6, z0: 1.24, x1: 40, y1: -6, z1: 1.32 }, chars: [],
+  S10: { set: "palace_quarters_day", dof: 1.6, stamp: { text: "PROPERTY", at: 0.45 }, hideTags: true, cam: { x0: -22, y0: -6, z0: 1.24, x1: 22, y1: -6, z1: 1.28 }, chars: [],
     items: () => [
       { y: 880, node: <Amphora x={440} y={910} s={1.65} /> },
       { y: 920, node: <Table x={980} y={1020} w={760} h={250}><Bowl x={230} y={0} s={1.4} fruit /><Goblet x={-290} y={0} s={1.55} /></Table> },
@@ -73,7 +73,7 @@ const FRAMING: Record<string, Framing> = {
           <text x={0} y={42} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={800} fontSize={24} fill="#3A2318" letterSpacing={2}>THE EMPEROR</text>
         </g>) },
     ] },
-  S11: { big: 1, set: "palace_corridor_day", dof: 1.6, cam: { x0: 16, y0: 0, z0: 1.0, x1: -12, y1: 0, z1: 1.08 },
+  S11: { big: 1, set: "palace_corridor_day", dof: 1.6, cam: { x0: 10, y0: 0, z0: 1.02, x1: -6, y1: 0, z1: 1.05 },
     chars: [{ id: "mother", x: 990, foot: 1320, s: 0.72, turn: 0.16 }] },
 };
 
