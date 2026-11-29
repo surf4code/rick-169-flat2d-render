@@ -145,7 +145,7 @@ export function banquet(t: number, night: boolean): SetOut {
   const H = 600;
   const bg = (
     <>
-      <Layer p={0.3} zk={0.4} blur={5.5}>
+      <Layer p={0.3} zk={0.4} blur={6.5}>
         <Wall y1={-300} y2={H} top="#312038" bottom="#4E3142" id="bWall" />
         <WallMarks y1={-300} y2={H - 120} />
         <GreekKey y={150} />
@@ -293,7 +293,7 @@ export function courtyard(t: number, night: boolean): SetOut {
         <Column x={1760} y={H + 40} h={520} w={130} c="#766059" />
         <rect x={-100} y={H - 520} width={560} height={40} fill="#766059" stroke={INK} strokeOpacity={0.4} strokeWidth={4} />
       </Layer>
-      <Layer p={1} blur={4.6}>
+      <Layer p={1} blur={5.6}>
         <Floor horizon={H} vp={960} c1="#54403E" c2="#70554B" kind="tile" />
         <path d="M 760 700 L 1160 700 L 1400 1010 L 520 1010 Z" fill="#A67850" opacity={0.14} />
       </Layer>
